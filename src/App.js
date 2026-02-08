@@ -1,25 +1,24 @@
 import logo from './logo.svg';
 import './App.css';
+import {useRef, useState} from 'react'
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import {lazy, Suspense} from 'react';
+
+const Form = lazy(() => import('./Form'));
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const[showForm, setShowForm] = useState(false);
+ return(
+  <>
+  <div className='text-center mt-5'>
+    <h1 className='text-primary'>Welcome to Form Handling</h1>
+    <button className='btn btn-primary' onClick={() => setShowForm(true)}>Show Form</button>
+  </div>
+  {
+    showForm && <Suspense><Form/></Suspense>
+  }
+  </>
+ )
 }
 
 export default App;
